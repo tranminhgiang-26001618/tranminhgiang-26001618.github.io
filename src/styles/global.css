@@ -295,3 +295,16 @@ strong { font-weight: 600; }
 .van-ban > figure img[alt^='Infographic'] { max-height: 720px; }
 .van-ban pre code { font-size: 1em; }
 .van-ban .luoi-anh a { background: var(--giay); }
+
+/* Bài đầy đủ: tiêu đề các cấp và bảng nhiều cột */
+.van-ban h2 { text-wrap: pretty; }
+.van-ban h3 { font-weight: 600; font-size: 20px; line-height: 30px; }
+.van-ban h4 { margin: 28px 0 0; font-weight: 600; font-size: 17px; line-height: 28px; color: var(--mau); }
+.van-ban h2 + h3 { margin-top: 20px; }
+.van-ban li > ul { margin-top: 6px; }
+.van-ban th, .van-ban td { padding: 12px 14px; overflow-wrap: break-word; }
+.van-ban th { background: var(--giay); font-weight: 600; vertical-align: bottom; }
+.van-ban th:first-child, .van-ban td:first-child { min-width: 56px; }
+@media (min-width: 64rem) { .van-ban th, .van-ban td { min-width: 80px; } .van-ban th:first-child, .van-ban td:first-child { min-width: 48px; } }
+.van-ban th:last-child, .van-ban td:last-child { min-width: 104px; }
+@media (min-width: 64rem) { .van-ban td:nth-child(5):nth-last-child(2) { min-width: 300px; } }
