@@ -1,0 +1,8 @@
+---
+// Một ý thì viết thành đoạn, nhiều ý thì gạch đầu dòng. Ý dài ngăn bằng dấu chấm phẩy được tách ra.
+import ChoBoSung from './ChoBoSung.astro';
+interface Props { muc: string[]; cho: string }
+const { muc, cho } = Astro.props;
+const y = muc.flatMap((m) => m.split(/;\s+/)).map((m) => m.trim()).filter(Boolean).map((m) => m[0].toUpperCase() + m.slice(1));
+---
+{!y.length ? <ChoBoSung>{cho}</ChoBoSung> : y.length === 1 ? <p>{y[0]}</p> : <ul>{y.map((m) => <li>{m}</li>)}</ul>}

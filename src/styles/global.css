@@ -242,3 +242,22 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
 .gach { font-style: normal; }
 /* Màn hẹp: trường và đại học chủ quản mỗi tên một dòng */
 @media (max-width: 35.99rem) { .truong > span { display: block; } .gach { display: none; } }
+.van-ban, .tom-tat dd { overflow-wrap: anywhere; }
+.van-ban a.nut { color: #060814; background: linear-gradient(100deg, var(--mau), color-mix(in oklab, var(--mau2), white 35%)); }
+
+/* Trang Giới thiệu: tên mục bên trái, nội dung bên phải */
+.ho-so { padding-block: 72px 112px; }
+.ho-so section { display: grid; gap: 16px; padding-block: 40px; border-top: 1px solid var(--vien); }
+.ho-so .loi-chao { display: block; padding-block: 0 64px; border-top: 0; }
+.loi-chao p { max-width: 960px; font-weight: 500; font-size: clamp(1.375rem, 2.7vw, 2.25rem); line-height: 1.45; text-wrap: pretty; }
+.loi-chao p + p { margin-top: 16px; }
+.ho-so section:not(.loi-chao) h2 { font-weight: 600; font-size: 24px; line-height: 32px; }
+.ho-so section > div { max-width: 680px; color: #d6daf5; }
+.ho-so section > div > * + * { margin-top: 12px; }
+.ho-so section > div > .nut { margin-top: 32px; }
+.ho-so ul { display: grid; gap: 12px; padding: 0; list-style: none; }
+.ho-so li { position: relative; padding-left: 24px; }
+.ho-so li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 4px; background: linear-gradient(140deg, #a8dcff, #a48bff); }
+@media (min-width: 52rem) { .ho-so { padding-top: 96px; } .ho-so section { grid-template-columns: minmax(220px, 1fr) 2fr; gap: 48px; padding-block: 48px; } }
+.gioi-thieu .nut { justify-self: start; }
+.gioi-thieu li + li { margin-top: 8px; }

@@ -15,13 +15,22 @@ export async function getStaticPaths() {
 
 const { bai, truoc, sau } = Astro.props;
 const { data } = bai;
-const tomTatNhanh = [['Mục tiêu', data.mucTieu], ['Quá trình', data.quaTrinh], ['Sản phẩm', data.sanPham]];
+// Link dán nhầm vào ô tóm tắt thì tách ra, đưa xuống phần đính kèm
+const LINK = /https?:\/\/\S+/g;
+const oTomTat = [['Mục tiêu', data.mucTieu], ['Quá trình', data.quaTrinh], ['Sản phẩm', data.sanPham]];
+const linkRoi = [...new Set(oTomTat.flatMap(([, v]) => v.match(LINK) ?? []))];
+const tomTatNhanh = oTomTat.map(([ten, v]) => {
+  const chu = v.replace(LINK, '').trim();
+  return [ten, chu || (ten === 'Sản phẩm' && (linkRoi.length || data.tepDinhKem.length) ? 'Xem ở phần Sản phẩm đính kèm' : '')];
+});
+const tenLink = (l: string) => (l.includes('docs.google.com/document') ? 'Bài làm trên Google Docs' : l.includes('drive.google.com') ? 'Tệp trên Google Drive' : /youtu\.?be/.test(l) ? 'Video trên YouTube' : new URL(l).hostname);
 const headings = (bai.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
 // Ảnh tải lên có địa chỉ /tep/..., cần thêm đường dẫn con khi đăng trên GitHub Pages
 const noiDung = (bai.rendered?.html ?? '')
   .replace(/(src|href)="(\/[^/"][^"]*)"/g, (_, k, dc) => `${k}="${url(dc)}"`)
   .replaceAll('<img ', '<img loading="lazy" ');
-const tep = data.tepDinhKem.map((t) => {
+const daCo = new Set(data.tepDinhKem.map((t) => t.link));
+const tep = [...data.tepDinhKem, ...linkRoi.filter((l) => !daCo.has(l)).map((l) => ({ ten: tenLink(l), tep: '', link: l }))].map((t) => {
   const diaChi = t.tep ? encodeURI(decodeURI(url(t.tep))) : t.link;
   return { ten: t.ten || decodeURI(diaChi.split('/').pop() || diaChi), diaChi, anh: /\.(png|jpe?g|webp|gif|avif)$/i.test(t.tep) };
 });
@@ -61,7 +70,7 @@ const tep = data.tepDinhKem.map((t) => {
           {tep.length
             ? tep.map((t) => t.anh
               ? <figure><a href={t.diaChi}><img src={t.diaChi} alt={t.ten} loading="lazy" /></a><figcaption>{t.ten}</figcaption></figure>
-              : <p><a href={t.diaChi}>{t.ten}</a></p>)
+              : <p><a class="nut" href={t.diaChi} target="_blank" rel="noopener">{t.ten}</a></p>)
             : <ChoBoSung>file PDF, hình ảnh hoặc link video của sản phẩm</ChoBoSung>}
         </div>
       </div>

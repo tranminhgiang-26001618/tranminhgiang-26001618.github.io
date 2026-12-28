@@ -1,11 +1,16 @@
 ---
-// Hiện chữ gõ từ biểu mẫu: xuống dòng thành đoạn mới, địa chỉ web thành link bấm được
+// Hiện chữ gõ từ biểu mẫu: xuống dòng thành đoạn mới, địa chỉ web thành link bấm được.
+// Sau một dòng kết thúc bằng dấu hai chấm, từ hai dòng trở lên được xếp thành gạch đầu dòng.
 import ChoBoSung from './ChoBoSung.astro';
 interface Props { chu?: string | null; cho: string }
 const { chu, cho } = Astro.props;
-const doan = (chu ?? '').split(/\n+/).map((d) => d.trim()).filter(Boolean);
+const dong = (chu ?? '').split(/\n+/).map((d) => d.trim()).filter(Boolean);
+const k = dong.findIndex((d) => d.endsWith(':'));
+const coDs = k >= 0 && dong.length - k > 2;
+const doan = coDs ? dong.slice(0, k + 1) : dong;
+const ds = coDs ? dong.slice(k + 1).map((d) => d.replace(/^[-•*+]\s*/, '')) : [];
 const tach = (d: string) => d.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/);
 ---
-{doan.length
-  ? doan.map((d) => <p>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</p>)
-  : <ChoBoSung>{cho}</ChoBoSung>}
+{dong.length === 0 && <ChoBoSung>{cho}</ChoBoSung>}
+{doan.map((d) => <p>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</p>)}
+{ds.length > 0 && <ul>{ds.map((d) => <li>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</li>)}</ul>}
