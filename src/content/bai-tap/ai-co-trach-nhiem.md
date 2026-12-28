@@ -81,3 +81,7 @@ Trong bối cảnh hệ thống đại học Việt Nam (đặc biệt khối Đ
 ## 5. Infographic minh họa: "Sử dụng AI có trách nhiệm trong học thuật"
 
 ![Infographic: sử dụng AI có trách nhiệm trong học thuật](/tep/bai-6-infographic.webp)
+
+## 6. Tài liệu đọc thêm
+
+- UNESCO (2023), [Guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research). Hướng dẫn về AI tạo sinh trong giáo dục và nghiên cứu.

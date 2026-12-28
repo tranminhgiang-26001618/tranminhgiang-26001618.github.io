@@ -33,7 +33,7 @@ Nhằm đạt hiệu quả cộng tác Mức 4 (tối ưu hóa quy trình với 
 
 | Nhóm công cụ | Tên công cụ | Mục đích sử dụng | Thiết lập & Tối ưu hóa kỹ thuật |
 |---|---|---|---|
-| **Quản lý dự án** | Trello / ClickUp / Asana | Lập kế hoạch, phân rã công việc (WBS), theo dõi tiến độ thời gian thực. | • Thiết lập hệ thống cột: Backlog → To Do → In Progress → Reviewing → Done.<br>• Chuẩn hóa Label màu: Đỏ (Ưu tiên cao / Gấp), Vàng (Ưu tiên trung bình), Xanh lá (Bình thường), Tím (Chờ duyệt).<br>• Gắn Deadline cụ thể và kích hoạt chế độ tự động nhắc hạn trước 24 giờ. |
+| **Quản lý dự án** | Trello | Lập kế hoạch, phân rã công việc (WBS), theo dõi tiến độ thời gian thực. | • Thiết lập hệ thống cột: Backlog → To Do → In Progress → Reviewing → Done.<br>• Chuẩn hóa Label màu: Đỏ (Ưu tiên cao / Gấp), Vàng (Ưu tiên trung bình), Xanh lá (Bình thường), Tím (Chờ duyệt).<br>• Gắn Deadline cụ thể và kích hoạt chế độ tự động nhắc hạn trước 24 giờ. |
 | **Soạn thảo cộng tác** | Google Docs | Biên soạn đề cương, viết nội dung bài báo cáo, ghi chép biên bản họp nhóm. | • Áp dụng cấu trúc Heading (H1, H2, H3) đồng bộ tạo mục lục điều hướng tự động.<br>• Sử dụng triệt để chế độ Góp ý (Suggesting) khi biên tập lại nội dung của thành viên khác.<br>• Gắn thẻ @TenThanhVien trong ô bình luận (Comment) để chỉ định phản hồi hoặc giao nhiệm vụ trực tiếp. |
 | **Lưu trữ & Chia sẻ** | Google Drive | Trung tâm tài nguyên số, lưu trữ bản thảo, tài liệu tham khảo và xuất bản phẩm cuối. | • Tổ chức thư mục phân cấp khoa học theo quy chuẩn cây thư mục.<br>• Chuẩn hóa định dạng đặt tên tệp thống nhất cho 100% tài liệu số.<br>• Phân cấp quyền truy cập rạch ròi theo vai trò: Viewer, Commenter và Content Editor. |
 | **Giao tiếp nhóm** | Discord / Slack / MS Teams | Trao đổi thông tin tức thời, họp trực tuyến hàng ngày, đồng bộ thông báo tự động. | • Phân tách kênh văn bản theo chủ đề rõ ràng: #thong-bao, #thao-luan-chung, #tai-lieu-tham-khao, #nop-san-pham.<br>• Ghim (Pin) các liên kết quan trọng (Link Drive, Board quản lý dự án, Lịch họp) lên đầu kênh.<br>• Tích hợp Bot/Webhook gửi thông báo tự động mỗi khi có cập nhật thẻ việc trên bảng quản lý hoặc tệp mới tải lên Drive. |
@@ -70,7 +70,7 @@ Cá nhân đã duy trì mức độ tương tác cao, chủ động trên hệ t
 | 2 | Kênh chat chung | Chia sẻ tài nguyên | Gửi đường dẫn bài báo khoa học và báo cáo thống kê ngành liên quan đến đề tài. |
 | 3 | Google Docs | Bình luận góp ý (Comment) | Nhận xét tính logic tại mục 2.1 của thành viên A; gợi ý bổ sung biểu đồ trực quan hóa. |
 | 4 | Google Docs | Chế độ Suggesting | Sửa lỗi chính tả, cấu trúc câu và chuẩn hóa định dạng trích dẫn IEEE cho mục 3.2. |
-| 5 | Trello / Board | Nhắc nhở hạn chót | Gắn thẻ thành viên B trên thẻ việc còn tồn đọng trước 12 tiếng để nhắc tiến độ. |
+| 5 | Trello | Nhắc nhở hạn chót | Gắn thẻ thành viên B trên thẻ việc còn tồn đọng trước 12 tiếng để nhắc tiến độ. |
 | 6 | Thảo luận thoại | Giải đáp vướng mắc | Hướng dẫn thành viên C cách nén ảnh và trích xuất tệp PDF đạt chuẩn dung lượng. |
 | 7 | Kênh phản biện | Phản biện nội dung | Đặt câu hỏi chất vấn về tính khả thi của giải pháp trong phần đề xuất chung. |
 | 8 | Google Docs | Xử lý phản hồi (Resolve) | Phản hồi chi tiết và bấm Resolve các bình luận góp ý của nhóm trưởng vào bài viết của mình. |
@@ -118,7 +118,7 @@ Thư mục gốc: [TenNhom]_[TenDuAn]
 
 | Nhóm công cụ | Tên công cụ áp dụng | Ưu điểm đối với năng suất cá nhân | Thách thức / Hạn chế trải nghiệm | Đánh giá mức độ phù hợp (Thang điểm 1-5) |
 |---|---|---|---|---|
-| **Quản lý công việc** | Trello / ClickUp | Hiển thị trực quan toàn bộ tiến trình việc cần làm (Kanban); loại bỏ tình trạng quên việc; theo dõi rõ ràng phân bổ thời gian. | Tốn thêm thời gian cập nhật trạng thái thủ công nếu công việc phát sinh nhanh, đột xuất. | 4.8 / 5 |
+| **Quản lý công việc** | Trello | Hiển thị trực quan toàn bộ tiến trình việc cần làm (Kanban); loại bỏ tình trạng quên việc; theo dõi rõ ràng phân bổ thời gian. | Tốn thêm thời gian cập nhật trạng thái thủ công nếu công việc phát sinh nhanh, đột xuất. | 4.8 / 5 |
 | **Cộng tác văn bản** | Google Docs | Khả năng làm việc đồng thời theo thời gian thực; kiểm soát phiên bản chặt chẽ; giao tiếp theo ngữ cảnh trực tiếp trên câu chữ. | Khả năng dàn trang, xử lý định dạng nâng cao và xử lý tệp đồ họa nặng còn hạn chế so với phần mềm máy trạm (Desktop app). | 4.7 / 5 |
 | **Lưu trữ đám mây** | Google Drive | Dữ liệu đồng bộ tức thời trên mọi thiết bị; dễ dàng chia sẻ qua liên kết bảo mật; tìm kiếm tệp nhanh chóng theo từ khóa. | Dễ phát sinh tình trạng trùng lặp tệp hoặc lộn xộn nếu một thành viên không tuân thủ nghiêm ngặt quy ước đặt tên. | 4.9 / 5 |
 | **Giao tiếp nhóm** | Discord / Slack / Teams | Phân luồng thảo luận mạch lạc theo kênh; lưu trữ lịch sử tin nhắn tốt; tích hợp thông báo từ các nền tảng khác rất mượt mà. | Lượng thông báo dồn dập (Notification fatigue) gây phân tâm nếu không chủ động thiết lập chế độ thông báo ưu tiên. | 4.5 / 5 |
