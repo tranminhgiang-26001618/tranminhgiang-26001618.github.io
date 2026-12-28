@@ -30,7 +30,7 @@ D:
         └── GhiChuQuanTrong.txt
 ```
 
-> **Chờ bổ sung:** lý do sắp xếp như vậy
+Tài liệu có chỗ riêng nên dễ lưu trữ và tìm lại.
 
 ## Các bước thực hiện
 
@@ -88,8 +88,14 @@ D:
 
 ## Quy tắc đặt tên tệp
 
-> **Chờ bổ sung:** quy tắc đặt tên tệp và lý do chọn
+Các tệp trong bài được đặt tên theo cùng một cách:
+
+- **Viết liền, không dấu:** `GhiChu.txt`, `DiChuyen.txt`
+- **Viết hoa chữ cái đầu mỗi từ:** `GhiChuQuanTrong.txt`
+- **Tên nói rõ nội dung:** `GhiChu.txt` được đổi thành `GhiChuQuanTrong.txt`
+
+Đặt tên nhất quán giúp dễ lưu trữ và tìm kiếm.
 
 ## Điều rút ra
 
-> **Chờ bổ sung:** một hoặc hai điều học được
+Biết cách tổ chức thư mục và đặt tên tệp nhất quán để dễ lưu trữ, tìm kiếm trong suốt quá trình học đại học.
