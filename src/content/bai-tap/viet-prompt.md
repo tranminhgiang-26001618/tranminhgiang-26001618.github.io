@@ -43,9 +43,9 @@ tepDinhKem:
 | Cải tiến | Rõ đối tượng (SV năm nhất), giới hạn từ (250-300), chia 4 phần rõ ràng. | Bài viết rõ ràng, gạch đầu dòng 4 phần chuẩn xác, bảo tồn thuật ngữ tiếng Anh gốc kèm giải thích. | Khá (Đáp ứng đủ tiêu chuẩn học tập cơ bản). |
 | Nâng cao | Gán vai Giáo sư, định hướng suy luận 4 bước (CoT), cấu trúc bảng & câu hỏi phản biện. | Phân tích sâu sắc, có bảng so sánh lâm sàng chuyên nghiệp, đề xuất 2 câu hỏi phản biện cực kỳ chất lượng. | Xuất sắc (Tối ưu cho nghiên cứu chuyên sâu). |
 
-![Tác vụ 1, prompt cơ bản. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-tom-tat-co-ban.webp)
+![Tác vụ 1, prompt cơ bản](/tep/bai-3-tom-tat-co-ban.webp)
 
-![Tác vụ 1, prompt nâng cao. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-tom-tat-nang-cao.webp)
+![Tác vụ 1, prompt nâng cao](/tep/bai-3-tom-tat-nang-cao.webp)
 
 ### 2. Tác vụ 2: Giải thích một khái niệm phức tạp
 
@@ -65,9 +65,9 @@ tepDinhKem:
 | Cải tiến | Yêu cầu ẩn dụ đời sống + Bảng so sánh 4 tiêu chí. | Sử dụng hình ảnh minh họa sinh động, bảng so sánh đối chiếu rõ 4 tiêu chí cốt lõi. | Dễ hiểu, tính hệ thống tốt. |
 | Nâng cao | Role Prompting + Analogy mẫu + Step-by-step + Tình huống thực hành. | Bài giảng sinh động, giải thích chi tiết các protein (Ku70/80, RAD51), đưa tình huống phòng thí nghiệm kích thích tư duy. | Rất dễ hiểu, chính xác tuyệt đối và mang tính thực tiễn cao. |
 
-![Tác vụ 2, prompt cơ bản. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-giai-thich-co-ban.webp)
+![Tác vụ 2, prompt cơ bản](/tep/bai-3-giai-thich-co-ban.webp)
 
-![Tác vụ 2, prompt nâng cao. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-giai-thich-nang-cao.webp)
+![Tác vụ 2, prompt nâng cao](/tep/bai-3-giai-thich-nang-cao.webp)
 
 ### 3. Tác vụ 3: Tạo bộ câu hỏi ôn tập cho một chủ đề
 
@@ -87,9 +87,9 @@ tepDinhKem:
 | Cải tiến | Phân chia thang Bloom + Bảng đáp án & giải thích. | Đề thi phân hóa rõ ràng, đáp án có giải thích giúp hiểu lý do đúng/sai. | Khá (Tốt cho việc tự kiểm tra kiến thức). |
 | Nâng cao | Chuyên gia khảo thí + Few-Shot + Tình huống thực nghiệm + Phân tích bẫy tư duy. | Câu hỏi mang tính ứng dụng thực tế cao, phân tích sâu các bẫy tư duy và lý giải bằng thuyết sinh học. | Xuất sắc (Tối ưu cho ôn thi đại học và đánh giá năng lực). |
 
-![Tác vụ 3, prompt cơ bản. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-cau-hoi-co-ban.webp)
+![Tác vụ 3, prompt cơ bản](/tep/bai-3-cau-hoi-co-ban.webp)
 
-![Tác vụ 3, prompt nâng cao. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-3-cau-hoi-nang-cao.webp)
+![Tác vụ 3, prompt nâng cao](/tep/bai-3-cau-hoi-nang-cao.webp)
 
 ## III. Bảng tổng hợp so sánh hiệu quả các cấp độ prompt
 

@@ -154,16 +154,16 @@ Thư mục gốc: [TenNhom]_[TenDuAn]
 
 ## V. Nhật ký minh chứng hoạt động cá nhân
 
-![Bảng công việc của nhóm. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-bang-cong-viec.webp)
+![Bảng công việc của nhóm](/tep/bai-4-bang-cong-viec.webp)
 
-![Tài liệu chung và lịch sử phiên bản. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-tai-lieu-chung.webp)
+![Tài liệu chung và lịch sử phiên bản](/tep/bai-4-tai-lieu-chung.webp)
 
-![Kênh thảo luận chung. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-kenh-thao-luan.webp)
+![Kênh thảo luận chung](/tep/bai-4-kenh-thao-luan.webp)
 
-![Thư mục cá nhân trên Google Drive. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-thu-muc-drive.webp)
+![Thư mục cá nhân trên Google Drive](/tep/bai-4-thu-muc-drive.webp)
 
-![Lịch sử chỉnh sửa tài liệu. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-lich-su-chinh-sua.webp)
+![Lịch sử chỉnh sửa tài liệu](/tep/bai-4-lich-su-chinh-sua.webp)
 
-![Thẻ công việc và danh sách kiểm tra. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-the-cong-viec.webp)
+![Thẻ công việc và danh sách kiểm tra](/tep/bai-4-the-cong-viec.webp)
 
-![Kênh thông báo tự động. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-4-thong-bao-tu-dong.webp)
+![Kênh thông báo tự động](/tep/bai-4-thong-bao-tu-dong.webp)

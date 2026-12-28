@@ -152,6 +152,6 @@ Sự trỗi dậy của AI tạo sinh đã định nghĩa lại bản chất c�
 | **3** | **Tài liệu kịch bản & Biên tập** | Văn bản kịch bản so sánh 2 cột: Kịch bản thô do ChatGPT tạo lập đối sánh với kịch bản biên tập tinh gọn thực tế | File |
 | **4** | **Thư viện tài nguyên trung gian** | Bộ ảnh nguyên bản xuất từ Midjourney (chưa qua hậu kỳ) và tệp thiết kế khung bìa/lớp phủ đồ họa gốc trên Canva | File |
 
-![Các bước viết kịch bản, tạo hình ảnh và dựng video. Ảnh minh họa, không phải ảnh chụp màn hình gốc](/tep/bai-5-quy-trinh.webp)
+![Các bước viết kịch bản, tạo hình ảnh và dựng video](/tep/bai-5-quy-trinh.webp)
 
 > **Chờ bổ sung:** link video hoàn chỉnh
