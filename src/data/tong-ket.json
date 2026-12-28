@@ -1,7 +1,7 @@
 {
-  "traiNghiem": "",
-  "kienThuc": "",
-  "tamDac": "",
-  "thachThuc": "",
-  "nguon": ""
+  "traiNghiem": "Xây dựng Portfolio cá nhân là một trải nghiệm vừa mới mẻ vừa thú vị đối với mình trong năm nhất đại học. Thay vì nộp từng bài tập rời rạc, quá trình này giúp mình có cơ hội nhìn lại toàn bộ chặng đường học tập trong học phần Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo, biết cách chọn lọc, biên tập và sắp xếp các sản phẩm từ Bài 1 đến Bài 6 thành một trang web mạch lạc, dễ theo dõi. Dù ban đầu còn đôi chút bỡ ngỡ khi thiết kế bố cục, nhưng sau khi hoàn thiện, mình cảm thấy tự tin hơn nhiều về khả năng quản lý và trình bày sản phẩm học tập của bản thân trên môi trường số.",
+  "kienThuc": "Qua 6 bài tập thành phần, những kiến thức và kỹ năng giá trị nhất mình tích lũy được gồm:\n\nQuản lý dữ liệu cá nhân khoa học (Bài 1): Biết cách tổ chức thư mục tối ưu và đặt tên tệp tin nhất quán để dễ lưu trữ, tìm kiếm trong suốt quá trình học đại học.\nKhai thác và đánh giá thông tin học thuật (Bài 2): Thành thạo hơn việc sử dụng toán tử tìm kiếm nâng cao để lọc ra nguồn tài liệu đáng tin cậy, phục vụ trực tiếp cho việc tìm hiểu chuyên ngành Công nghệ sinh học.\nKỹ năng giao tiếp với AI (Bài 3 & Bài 5): Biết cách viết và cải tiến prompt rõ ràng để nhận được câu trả lời chất lượng, đồng thời ứng dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số hiệu quả hơn.\nHợp tác trực tuyến (Bài 4): Hiểu cách sử dụng công cụ quản lý dự án để phân chia công việc, theo dõi tiến độ và phối hợp nhóm trên nền tảng số.\nTư duy sử dụng AI có trách nhiệm (Bài 6): Ý thức rõ tầm quan trọng của việc kiểm chứng thông tin, tôn trọng bản quyền, trích dẫn minh bạch và giữ vững liêm chính học thuật khi dùng AI.",
+  "tamDac": "Mình tâm đắc nhất là quá trình tự cải tiến prompt (Bài 3) và xây dựng bộ nguyên tắc sử dụng AI có trách nhiệm (Bài 6). Hai phần này giúp mình thay đổi tư duy từ việc \"dùng AI cho nhanh\" sang \"dùng AI một cách thông minh, chủ động và đúng chuẩn mực học thuật\".",
+  "thachThuc": "Trong lúc thực hiện, mình gặp khá nhiều khó khăn ở khâu biên tập lại các bài tập cũ sao cho ngắn gọn, súc tích và đồng bộ về hình thức trên Portfolio. Ngoài ra, việc căn chỉnh bố cục, hình ảnh minh họa sao cho trang web vừa đẹp mắt vừa dễ đọc cũng tốn nhiều thời gian thử nghiệm.",
+  "nguon": "Gemini / ChatGPT:\n\nBài 3 (Viết Prompt hiệu quả): Dùng để thử nghiệm, so sánh kết quả đầu ra giữa prompt ban đầu và prompt cải tiến.\nBài 5 (Sáng tạo nội dung số): Hỗ trợ lên ý tưởng, dàn ý và biên tập sản phẩm nội dung số hoàn thiện."
 }
