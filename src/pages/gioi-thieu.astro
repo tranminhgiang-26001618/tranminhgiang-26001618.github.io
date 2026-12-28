@@ -6,13 +6,14 @@ import DoanVan from '../components/DoanVan.astro';
 import { caNhan, mucTieuPortfolio } from '../data/ca-nhan';
 import { url } from '../data/url';
 
-const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
+// Ngành và trường mỗi thứ một dòng, bỏ dấu chấm thừa ở cuối
+const [nganh, truong] = [caNhan.nganh, caNhan.truong].map((s) => s.replace(/[.,\s]+$/, ''));
 ---
 <Khung trang="gioi-thieu" tieuDe="Giới thiệu" moTa="Giới thiệu bản thân, mục tiêu học tập và mục tiêu của Portfolio.">
   <Canh3D cheDo="vong" class="dau-bai">
     <header class="khung">
       <h1 class="ten">{caNhan.hoTen || '[Họ và tên]'}</h1>
-      <p>{nganhTruong || '[Ngành học, trường]'}</p>
+      <p class="nganh">{nganh || (truong ? '' : '[Ngành học, trường]')}{truong && <span class="truong">{truong.split(/\s+[–—-]\s+/).map((t, i) => <>{i > 0 && <i class="gach"> – </i>}<span>{t}</span></>)}</span>}</p>
     </header>
   </Canh3D>
   <div class="gioi-thieu khung">

@@ -10,14 +10,15 @@ const cacBai = (await getCollection('baiTap')).sort((a, b) => a.data.thuTu - b.d
 // Tách từng từ để chữ bay vào lần lượt
 const tachTu = (s: string) => s.split(' ');
 const ten = caNhan.hoTen || '[Họ và tên]';
-const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
+// Ngành và trường mỗi thứ một dòng, bỏ dấu chấm thừa ở cuối
+const [nganh, truong] = [caNhan.nganh, caNhan.truong].map((s) => s.replace(/[.,\s]+$/, ''));
 ---
 <Khung trang="chu" moTa={`Portfolio tổng hợp sáu bài tập môn ${monHoc}.`}>
   <Canh3D cheDo="cuon">
     <section class="chang mo-dau">
       <div class="khung">
         <h1 aria-label={ten} style={`--dai:${Math.max(ten.length, 8)}`}>{tachTu(ten).map((tu, i) => <><span class="tu" aria-hidden="true" style={`--k:${i}`}>{tu}</span>{' '}</>)}</h1>
-        <p class="nganh">{nganhTruong || '[Ngành học, trường]'}</p>
+        <p class="nganh">{nganh || (truong ? '' : '[Ngành học, trường]')}{truong && <span class="truong">{truong.split(/\s+[–—-]\s+/).map((t, i) => <>{i > 0 && <i class="gach"> – </i>}<span>{t}</span></>)}</span>}</p>
         <p>Sáu bài tập môn {monHoc}, từ sắp xếp tệp tin đến sử dụng AI có trách nhiệm.</p>
         <a class="nut" href="#bai-1">Xem sáu bài tập</a>
       </div>

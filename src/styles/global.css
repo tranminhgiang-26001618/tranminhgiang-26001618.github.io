@@ -237,3 +237,8 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
 @media (min-width: 52rem), (min-width: 36rem) and (orientation: landscape) { .chang .khung > h1 { --rong: min(720px, 47vw); font-size: clamp(2rem, calc(var(--rong) / var(--dai) / 0.56), 8vw); } }
 @media (orientation: landscape) and (max-height: 31rem) { .chang .khung > h1 { font-size: clamp(1.75rem, calc(var(--rong) / var(--dai) / 0.56), 3.25rem); } }
 .dau-bai h1.ten { text-wrap: balance; }
+.nganh { text-wrap: balance; }
+.truong { display: block; margin-top: 2px; font-weight: 400; font-size: 0.86em; color: #cfd3ee; }
+.gach { font-style: normal; }
+/* Màn hẹp: trường và đại học chủ quản mỗi tên một dòng */
+@media (max-width: 35.99rem) { .truong > span { display: block; } .gach { display: none; } }
