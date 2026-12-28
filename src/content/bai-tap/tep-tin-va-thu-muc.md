@@ -1,18 +1,18 @@
 ---
-thuTu: 1
-tieuDe: "Thao tác cơ bản với tệp tin và thư mục"
-muc: "Bài tập 1, mục 1.4"
-chuong: "Máy tính và các thiết bị ngoại vi"
-tomTat: "Cấu trúc thư mục và quy tắc đặt tên tệp, kèm ảnh minh họa"
+muc: Bài tập 1, mục 1.4
+chuong: Máy tính và các thiết bị ngoại vi
 mau: "#ffd166"
 mau2: "#ff5e7a"
-hoanThanh: false
+thuTu: 1
+tieuDe: Thao tác cơ bản với tệp tin và thư mục
+hoanThanh: true
+tomTat: Cấu trúc thư mục và quy tắc đặt tên tệp, kèm ảnh minh họa
 mucTieu: ""
 quaTrinh: ""
-sanPham: ""
+sanPham: |
+  https://docs.google.com/document/d/166yIiK1xQycAOH1Lhj74SF5gnT_R7dHw6q2sYoaYYHE/edit?usp=sharing 
 tepDinhKem: []
 ---
-
 ## Mục tiêu
 
 > **Chờ bổ sung:** bài này rèn kỹ năng gì
