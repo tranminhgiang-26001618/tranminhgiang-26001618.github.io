@@ -200,3 +200,27 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
 .quay-lai:active { scale: 0.96; }
 .ve-danh-sach { padding-top: 40px; }
 .ve-danh-sach .quay-lai { padding-inline: 22px; }
+
+/* Điện thoại */
+.man-hinh { height: 100lvh; } /* thanh địa chỉ thu lại thì cảnh vẫn phủ kín đáy màn hình */
+.dau-bai .man-hinh { height: 320px; }
+@media (min-width: 52rem), (min-width: 36rem) and (orientation: landscape) { .dau-bai .man-hinh { height: auto; } }
+@media (pointer: coarse) { .muc-luc a { padding-block: 10px; } }
+/* Màn dọc: chữ nằm dưới hình nên cần lớp tối mềm phía sau cho dễ đọc */
+@media (max-width: 51.99rem) and (orientation: portrait) {
+  .co-3d .chang { background: linear-gradient(transparent 22%, rgb(6 8 20 / 0.72) 52%, rgb(6 8 20 / 0.72) 88%, transparent); }
+}
+/* Điện thoại xoay ngang: màn rất thấp */
+@media (orientation: landscape) and (max-height: 31rem) {
+  .loi-tat { display: none; }
+  .chang { padding-block: 72px 16px; }
+  .chang .khung { gap: 6px; }
+  .chang .khung > * { max-width: 50vw; }
+  .chang h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); }
+  .chang h3 { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+  .chang .khung > p { font-size: 16px; line-height: 24px; }
+  .nut { min-height: 48px; margin-top: 6px; }
+  .dau-bai { min-height: 100svh; padding-block: 72px 16px; }
+  .dau-bai header { gap: 6px; }
+  .dau-bai h1 { font-size: clamp(1.5rem, 3.6vw, 2.25rem); }
+}
