@@ -1,10 +1,14 @@
 {
   "hoTen": "Trần Minh Giang",
   "nganh": "Công nghệ sinh học ",
-  "truong": "",
-  "gioiThieu": "",
-  "soThich": [],
-  "mucTieuHocTap": [],
-  "dinhHuong": "",
-  "mucTieuPortfolio": "Thể hiện các kỹ năng số đã học, trình bày cả sản phẩm lẫn cách làm, và lưu trữ sản phẩm cá nhân để dễ truy cập, chia sẻ."
+  "truong": "Trường Đại học Khoa học Tự nhiên – Đại học Quốc gia Hà Nội.",
+  "gioiThieu": "Xin chào! Minh là Trần Minh Giang, hiện đang là sinh viên năm nhất ngành Công nghệ sinh học tại Trường Đại học Khoa học Tự nhiên – Đại học Quốc gia Hà Nội.\n\n",
+  "soThich": [
+    "Ngoài giờ học trên giảng đường, mình rất thích đọc sách, tìm hiểu về các công cụ trí tuệ nhân tạo (AI) hỗ trợ học tập và nghiên cứu khoa học, đồng thời rèn luyện kỹ năng tiếng Anh mỗi ngày. "
+  ],
+  "mucTieuHocTap": [
+    " Xây dựng nền tảng kiến thức vững chắc về chuyên ngành mình đang học; thành thạo các kỹ năng số và ứng dụng AI hiệu quả trong việc tìm kiếm, tổng hợp tài liệu khoa học; đồng thời cải thiện khả năng tiếng Anh đọc hiểu tài liệu chuyên ngành và giao tiếp."
+  ],
+  "dinhHuong": "Hướng tới việc nghiên cứu chuyên sâu về giao điểm giữa Công nghệ sinh học và công nghệ hiện đại (như ứng dụng AI trong chẩn đoán y khoa, phân tích dữ liệu sinh học hoặc các kỹ thuật sinh học phân tử tiên tiến), không ngừng trau dồi tư duy phản biện, kỹ năng làm việc nhóm và sẵn sàng cho các cơ hội học tập, trải nghiệm môi trường quốc tế.",
+  "mucTieuPortfolio": "Trang Portfolio này được xây dựng nhằm:\nThể hiện và minh chứng các kỹ năng số, kỹ năng khai thác thông tin và ứng dụng AI đã được rèn luyện trong môn học\nLưu trữ, hệ thống hóa các sản phẩm học tập và dự án cá nhân một cách khoa học để dễ dàng theo dõi tiến độ, truy cập và chia sẻ.\nLàm cầu nối giúp giảng viên, bạn bè hoặc nhà tuyển dụng tương lai có cái nhìn trực quan hơn về quá trình học tập và phát triển của mình.\n"
 }
