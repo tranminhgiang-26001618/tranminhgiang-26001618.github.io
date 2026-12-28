@@ -27,6 +27,12 @@ const tomTatNhanh = oTomTat.map(([ten, v]) => {
 });
 const tenLink = (l: string) => (l.includes('docs.google.com/document') ? 'Bài làm trên Google Docs' : l.includes('drive.google.com') ? 'Tệp trên Google Drive' : /youtu\.?be/.test(l) ? 'Video trên YouTube' : new URL(l).hostname);
 const headings = (bai.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
+// Mục lục: tách số thứ tự thành cột riêng, tiêu đề dài chỉ lấy phần trước dấu hai chấm
+const mucLuc = headings.filter((h) => h.depth === 2).map((h) => {
+  const [, so = '', ten] = h.text.match(/^(?:([IVX]+|\d+)\.\s+)?(.+)$/)!;
+  return { slug: h.slug, so, ten: ten.split(':')[0] };
+});
+const coSo = mucLuc.some((m) => m.so);
 // Ảnh tải lên có địa chỉ /tep/..., cần thêm đường dẫn con khi đăng trên GitHub Pages
 // Ảnh Markdown thành khung có chú thích, biết trước kích thước nên trang không bị giật khi tải
 const khungAnh = async (the: string) => {
@@ -71,8 +77,8 @@ const tep = [...data.tepDinhKem, ...linkRoi.filter((l) => !daCo.has(l)).map((l) 
           <nav aria-labelledby="muc-luc">
             <strong id="muc-luc">Trong bài này</strong>
             <ul>
-              {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-              <li><a href="#san-pham-dinh-kem">Sản phẩm đính kèm</a></li>
+              {mucLuc.map((m) => <li><a href={`#${m.slug}`}>{coSo && <span class="so">{m.so}</span>}<span>{m.ten}</span></a></li>)}
+              <li><a href="#san-pham-dinh-kem">{coSo && <span class="so"></span>}<span>Sản phẩm đính kèm</span></a></li>
             </ul>
           </nav>
         </div>
