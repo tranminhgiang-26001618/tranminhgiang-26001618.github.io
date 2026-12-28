@@ -11,7 +11,7 @@ const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
 <Khung trang="gioi-thieu" tieuDe="Giới thiệu" moTa="Giới thiệu bản thân, mục tiêu học tập và mục tiêu của Portfolio.">
   <Canh3D cheDo="vong" class="dau-bai">
     <header class="khung">
-      <h1>{caNhan.hoTen || '[Họ và tên]'}</h1>
+      <h1 class="ten">{caNhan.hoTen || '[Họ và tên]'}</h1>
       <p>{nganhTruong || '[Ngành học, trường]'}</p>
     </header>
   </Canh3D>

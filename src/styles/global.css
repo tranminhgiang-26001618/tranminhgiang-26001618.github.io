@@ -231,3 +231,9 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
 .van-ban figure a { background: none; }
 .van-ban figcaption { margin-top: 8px; font-size: 15px; color: var(--chu-phu); }
 .van-ban a { overflow-wrap: anywhere; }
+
+/* Tên ở màn mở đầu co theo số chữ cái để nằm trên một dòng; tên quá dài thì xuống dòng cân đối */
+.chang .khung > h1 { --rong: calc(100vw - 2 * var(--le)); font-size: clamp(2rem, calc(var(--rong) / var(--dai) / 0.56), min(8.5rem, 16vw)); text-wrap: balance; }
+@media (min-width: 52rem), (min-width: 36rem) and (orientation: landscape) { .chang .khung > h1 { --rong: min(720px, 47vw); font-size: clamp(2rem, calc(var(--rong) / var(--dai) / 0.56), 8vw); } }
+@media (orientation: landscape) and (max-height: 31rem) { .chang .khung > h1 { font-size: clamp(1.75rem, calc(var(--rong) / var(--dai) / 0.56), 3.25rem); } }
+.dau-bai h1.ten { text-wrap: balance; }
