@@ -19,6 +19,14 @@ const tenTrang = caNhan.hoTen ? `Portfolio của ${caNhan.hoTen}` : 'Portfolio h
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tieuDe ? `${tieuDe} | ${tenTrang}` : tenTrang}</title>
     <meta name="description" content={moTa} />
+    <meta name="theme-color" content="#060814" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={tieuDe ?? tenTrang} />
+    <meta property="og:description" content={moTa} />
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    {Astro.site && <meta property="og:image" content={new URL(url('/anh-chia-se.jpg'), Astro.site).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
   </head>
   <body>

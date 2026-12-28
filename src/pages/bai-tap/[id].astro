@@ -1,5 +1,7 @@
 ---
+import fs from 'node:fs';
 import { getCollection } from 'astro:content';
+import { imageMetadata } from 'astro/assets/utils';
 import Khung from '../../layouts/Khung.astro';
 import Canh3D from '../../components/Canh3D.astro';
 import ChoBoSung from '../../components/ChoBoSung.astro';
@@ -26,7 +28,20 @@ const tomTatNhanh = oTomTat.map(([ten, v]) => {
 const tenLink = (l: string) => (l.includes('docs.google.com/document') ? 'Bài làm trên Google Docs' : l.includes('drive.google.com') ? 'Tệp trên Google Drive' : /youtu\.?be/.test(l) ? 'Video trên YouTube' : new URL(l).hostname);
 const headings = (bai.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
 // Ảnh tải lên có địa chỉ /tep/..., cần thêm đường dẫn con khi đăng trên GitHub Pages
-const noiDung = (bai.rendered?.html ?? '')
+// Ảnh Markdown thành khung có chú thích, biết trước kích thước nên trang không bị giật khi tải
+const khungAnh = async (the: string) => {
+  const src = the.match(/src="([^"]+)"/)![1];
+  const alt = the.match(/alt="([^"]*)"/)?.[1] ?? '';
+  const tepAnh = `public${decodeURI(src)}`;
+  const kt = src.startsWith('/') && fs.existsSync(tepAnh) ? await imageMetadata(fs.readFileSync(tepAnh), src).catch(() => null) : null;
+  return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}"${kt ? ` width="${kt.width}" height="${kt.height}"` : ''}></a>${alt && `<figcaption>${alt}</figcaption>`}</figure>`;
+};
+let goc = bai.rendered?.html ?? '';
+for (const [cum] of [...goc.matchAll(/(?:<p>(?:<img [^>]*>\s*)+<\/p>\s*)+/g)]) {
+  const anh = await Promise.all((cum.match(/<img [^>]*>/g) ?? []).map(khungAnh));
+  goc = goc.replace(cum, () => (anh.length > 1 ? `<div class="luoi-anh">${anh.join('')}</div>` : anh[0]));
+}
+const noiDung = goc
   .replace(/(src|href)="(\/[^/"][^"]*)"/g, (_, k, dc) => `${k}="${url(dc)}"`)
   .replaceAll('<img ', '<img loading="lazy" ');
 const daCo = new Set(data.tepDinhKem.map((t) => t.link));

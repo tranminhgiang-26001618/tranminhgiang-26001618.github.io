@@ -11,16 +11,26 @@ import tongKet from '../data/tong-ket.json';
       <p>Nhìn lại quá trình làm sáu bài tập và những điều rút ra.</p>
     </header>
   </Canh3D>
-  <article class="khung van-ban tong-ket">
-    <h2>Trải nghiệm và cảm nhận</h2>
-    <DoanVan chu={tongKet.traiNghiem} cho="cảm nhận cá nhân về quá trình làm Portfolio" />
-    <h2>Kiến thức và kỹ năng quan trọng nhất</h2>
-    <DoanVan chu={tongKet.kienThuc} cho="những điều quan trọng nhất đã học được" />
-    <h2>Điều tâm đắc nhất</h2>
-    <DoanVan chu={tongKet.tamDac} cho="điều tâm đắc và lý do" />
-    <h2>Thách thức đã gặp</h2>
-    <DoanVan chu={tongKet.thachThuc} cho="khó khăn khi xây dựng Portfolio và cách xử lý" />
-    <h2>Nguồn tham khảo và công cụ hỗ trợ</h2>
-    <DoanVan chu={tongKet.nguon} cho="tài liệu đã trích dẫn, công cụ AI và người đã hỗ trợ, dùng vào phần nào" />
+  <article class="ho-so khung">
+    <section>
+      <h2>Trải nghiệm và cảm nhận</h2>
+      <div><DoanVan chu={tongKet.traiNghiem} cho="cảm nhận cá nhân về quá trình làm Portfolio" /></div>
+    </section>
+    <section>
+      <h2>Kiến thức và kỹ năng quan trọng nhất</h2>
+      <div><DoanVan chu={tongKet.kienThuc} cho="những điều quan trọng nhất đã học được" /></div>
+    </section>
+    <section>
+      <h2>Điều tâm đắc nhất</h2>
+      <div><DoanVan chu={tongKet.tamDac} cho="điều tâm đắc và lý do" /></div>
+    </section>
+    <section>
+      <h2>Thách thức đã gặp</h2>
+      <div><DoanVan chu={tongKet.thachThuc} cho="khó khăn khi xây dựng Portfolio và cách xử lý" /></div>
+    </section>
+    <section>
+      <h2>Nguồn tham khảo và công cụ hỗ trợ</h2>
+      <div><DoanVan chu={tongKet.nguon} cho="tài liệu đã trích dẫn, công cụ AI và người đã hỗ trợ, dùng vào phần nào" /></div>
+    </section>
   </article>
 </Khung>

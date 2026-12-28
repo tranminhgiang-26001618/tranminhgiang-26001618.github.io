@@ -9,8 +9,9 @@ const k = dong.findIndex((d) => d.endsWith(':'));
 const coDs = k >= 0 && dong.length - k > 2;
 const doan = coDs ? dong.slice(0, k + 1) : dong;
 const ds = coDs ? dong.slice(k + 1).map((d) => d.replace(/^[-•*+]\s*/, '')) : [];
+const dau = (d: string) => d.match(/^([^:.]{3,70}:)\s+(.+)$/)?.slice(1) ?? ['', d];
 const tach = (d: string) => d.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/);
 ---
 {dong.length === 0 && <ChoBoSung>{cho}</ChoBoSung>}
 {doan.map((d) => <p>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</p>)}
-{ds.length > 0 && <ul>{ds.map((d) => <li>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</li>)}</ul>}
+{ds.length > 0 && <ul>{ds.map(dau).map(([ten, d]) => <li>{ten && <strong>{ten} </strong>}{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</li>)}</ul>}

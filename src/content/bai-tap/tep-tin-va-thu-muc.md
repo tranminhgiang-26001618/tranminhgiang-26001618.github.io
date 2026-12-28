@@ -74,15 +74,17 @@ D:
 
 ![Dán tệp vào thư mục TaiLieu](/tep/bai-1-dan-tep.webp)
 
-**5. Xóa và khôi phục.** Dùng Delete với `GhiChuQuanTrong.txt` trong `TaiLieu`, rồi mở Recycle Bin và chọn Restore để lấy lại.
+**5. Xóa tệp.** Dùng Delete với `GhiChuQuanTrong.txt` trong `TaiLieu`.
 
 ![Chọn Delete với tệp GhiChuQuanTrong.txt](/tep/bai-1-xoa-tep.webp)
-
-![Chọn Restore trong Recycle Bin](/tep/bai-1-khoi-phuc.webp)
 
 **6. Xóa vĩnh viễn.** Với `DiChuyen.txt`, Windows hỏi xác nhận trước khi xóa vĩnh viễn.
 
 ![Hộp thoại xác nhận xóa vĩnh viễn tệp DiChuyen.txt](/tep/bai-1-xoa-vinh-vien.webp)
+
+**7. Khôi phục.** Mở Recycle Bin, chọn Restore để lấy lại `GhiChuQuanTrong.txt`.
+
+![Chọn Restore trong Recycle Bin](/tep/bai-1-khoi-phuc.webp)
 
 ## Quy tắc đặt tên tệp
 
