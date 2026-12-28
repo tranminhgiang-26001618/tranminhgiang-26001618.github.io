@@ -36,17 +36,39 @@ D:
 
 **1. Tạo thư mục.** Trong ổ D, bấm chuột phải, chọn New → Folder và đặt tên `ThucHanh_Tran Minh Giang`.
 
+![Mở File Explorer từ thanh tác vụ](/tep/bai-1-mo-file-explorer.webp)
+
+![Chọn ổ D trong This PC](/tep/bai-1-mo-o-d.webp)
+
 ![Menu New, Folder trong ổ D](/tep/bai-1-tao-thu-muc.webp)
 
 **2. Tạo và đổi tên tệp.** Tạo tệp `GhiChu.txt`, sau đó dùng Rename (F2) đổi thành `GhiChuQuanTrong.txt`.
+
+![Menu New, Text Document trong thư mục thực hành](/tep/bai-1-tao-tep.webp)
+
+![Đặt tên tệp là GhiChu.txt](/tep/bai-1-dat-ten-tep.webp)
+
+![Chọn Rename với tệp GhiChu.txt](/tep/bai-1-chon-doi-ten.webp)
 
 ![Tệp được đổi tên thành GhiChuQuanTrong.txt](/tep/bai-1-doi-ten-tep.webp)
 
 **3. Sao chép.** Tạo thư mục con `TaiLieu`, dùng Copy (Ctrl+C) rồi Paste (Ctrl+V) để có một bản của tệp trong đó. Tệp gốc vẫn ở chỗ cũ.
 
+![Menu New, Folder để tạo thư mục con](/tep/bai-1-tao-thu-muc-con.webp)
+
+![Đặt tên thư mục con là TaiLieu](/tep/bai-1-dat-ten-thu-muc-con.webp)
+
+![Chọn Copy với tệp GhiChuQuanTrong.txt](/tep/bai-1-sao-chep.webp)
+
+![Chọn Paste trong thư mục TaiLieu](/tep/bai-1-dan-ban-sao.webp)
+
 ![Bản sao GhiChuQuanTrong.txt trong thư mục TaiLieu](/tep/bai-1-sao-chep-xong.webp)
 
 **4. Di chuyển.** Tạo tệp `DiChuyen.txt`, dùng Cut (Ctrl+X) rồi Paste (Ctrl+V) vào thư mục `TaiLieu`.
+
+![Tạo tệp văn bản mới](/tep/bai-1-tao-tep-di-chuyen.webp)
+
+![Đặt tên tệp là DiChuyen.txt](/tep/bai-1-dat-ten-di-chuyen.webp)
 
 ![Chọn Cut với tệp DiChuyen.txt](/tep/bai-1-cat-tep.webp)
 
@@ -55,6 +77,8 @@ D:
 **5. Xóa và khôi phục.** Dùng Delete với `GhiChuQuanTrong.txt` trong `TaiLieu`, rồi mở Recycle Bin và chọn Restore để lấy lại.
 
 ![Chọn Delete với tệp GhiChuQuanTrong.txt](/tep/bai-1-xoa-tep.webp)
+
+![Chọn Restore trong Recycle Bin](/tep/bai-1-khoi-phuc.webp)
 
 **6. Xóa vĩnh viễn.** Với `DiChuyen.txt`, Windows hỏi xác nhận trước khi xóa vĩnh viễn.
 

@@ -43,6 +43,8 @@ Sau đó, các nhận định tuyệt đối hóa AI được loại bỏ, thu�
 5. **Bảo vệ dữ liệu.** Không đưa thông tin cá nhân, tài liệu mật hay đề thi lên AI.
 6. **Rèn kỹ năng lõi.** Định kỳ làm bài không dùng AI để tự đánh giá năng lực.
 
+![Infographic: sử dụng AI có trách nhiệm trong học thuật](/tep/bai-6-infographic.webp)
+
 ## Tài liệu tham khảo
 
 > **Chờ bổ sung:** tên và link các quy định, tài liệu đã đọc
