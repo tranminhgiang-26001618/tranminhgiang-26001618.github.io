@@ -21,7 +21,7 @@ tepDinhKem:
 
 ### 1. Bối cảnh dự án và nhiệm vụ cá nhân được phân công
 
-- **Bối cảnh & Mục tiêu dự án:** Nhóm 05 thực hiện dự án trong 01 tuần làm việc trực tuyến. Sản phẩm chung gồm một báo cáo tổng hợp và một bộ slide thuyết trình. Báo cáo sử dụng số liệu khảo sát, tài liệu tham khảo và có phần đề xuất giải pháp. Mục tiêu là phân công rõ ràng, theo dõi được tiến độ và nộp sản phẩm đúng hạn.
+- **Bối cảnh & Mục tiêu dự án:** Nhóm 05 thực hiện dự án "Project Collaboration" trong 01 tuần làm việc trực tuyến. Sản phẩm chung gồm một báo cáo tổng hợp và một bộ slide thuyết trình. Báo cáo sử dụng số liệu khảo sát, tài liệu tham khảo và có phần đề xuất giải pháp. Mục tiêu là phân công rõ ràng, theo dõi được tiến độ và nộp sản phẩm đúng hạn.
 - **Nhiệm vụ cá nhân được phân công:**
     - Đầu việc 1: Lập đề cương và soạn nội dung mục chính được phân công, tổng hợp số liệu khảo sát liên quan.
     - Đầu việc 2: Phối hợp với các thành viên: góp ý mục 2.1, sửa câu chữ và trích dẫn mục 3.2, hướng dẫn nén ảnh và xuất tệp PDF.
