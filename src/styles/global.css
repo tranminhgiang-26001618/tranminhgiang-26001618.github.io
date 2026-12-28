@@ -274,3 +274,4 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
   .van-ban { max-width: none; }
   .van-ban > :is(p, ul, ol) { max-width: 72ch; }
 }
+.chang .khung > p, .dau-bai header > p, .tom-tat dd { text-wrap: balance; }
