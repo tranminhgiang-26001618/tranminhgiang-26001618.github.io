@@ -1,18 +1,17 @@
 ---
-thuTu: 5
-tieuDe: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung"
-muc: "Bài tập 2, mục 5.4"
-chuong: "Sáng tạo nội dung số"
-tomTat: "Một sản phẩm nội dung số hoàn thiện, được làm với sự hỗ trợ của AI"
+muc: Bài tập 2, mục 5.4
+chuong: Sáng tạo nội dung số
 mau: "#ffc27a"
 mau2: "#ff3d9a"
-hoanThanh: false
-mucTieu: ""
+thuTu: 5
+tieuDe: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung
+hoanThanh: true
+tomTat: Một sản phẩm nội dung số hoàn thiện, được làm với sự hỗ trợ của AI
+mucTieu: https://docs.google.com/document/d/15v8Oekd1jwJZqdJAO4MzAyr_yNM7c3ro7uk_HBzfwKA/edit?tab=t.0
 quaTrinh: ""
 sanPham: ""
 tepDinhKem: []
 ---
-
 ## Sản phẩm
 
 > **Chờ bổ sung:** ảnh, video hoặc bài viết hoàn thiện
