@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Khung from '../layouts/Khung.astro';
+import Canh3D from '../components/Canh3D.astro';
+import ChoBoSung from '../components/ChoBoSung.astro';
+import { caNhan, monHoc, mucTieuPortfolio } from '../data/ca-nhan';
+import { url } from '../data/url';
+
+const cacBai = (await getCollection('baiTap')).sort((a, b) => a.data.thuTu - b.data.thuTu);
+// Tách từng từ để chữ bay vào lần lượt
+const tachTu = (s: string) => s.split(' ');
+const ten = caNhan.hoTen || '[Họ và tên]';
+const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
+---
+<Khung trang="chu" moTa={`Portfolio tổng hợp sáu bài tập môn ${monHoc}.`}>
+  <Canh3D cheDo="cuon">
+    <section class="chang mo-dau">
+      <div class="khung">
+        <h1 aria-label={ten}>{tachTu(ten).map((tu, i) => <><span class="tu" aria-hidden="true" style={`--k:${i}`}>{tu}</span>{' '}</>)}</h1>
+        <p class="nganh">{nganhTruong || '[Ngành học, trường]'}</p>
+        <p>Sáu bài tập môn {monHoc}, từ sắp xếp tệp tin đến sử dụng AI có trách nhiệm.</p>
+        <a class="nut" href="#bai-1">Xem sáu bài tập</a>
+      </div>
+    </section>
+    <nav class="lop loi-tat" aria-label="Đến nhanh từng bài">
+      <ol>
+        {cacBai.map(({ data }) => <li><a href={`#bai-${data.thuTu}`} data-ten={data.tieuDe} aria-label={`Bài ${data.thuTu}: ${data.tieuDe}`}>{data.thuTu}</a></li>)}
+      </ol>
+    </nav>
+    <h2 class="an" id="bai-tap">Bài tập</h2>
+    {cacBai.map(({ id, data }) => (
+      <section class="chang" id={`bai-${data.thuTu}`} style={`--mau:${data.mau}; --mau2:${data.mau2}`}>
+        <div class="khung">
+          <p class="so-bai">Bài {data.thuTu}</p>
+          <h3 aria-label={data.tieuDe}>{tachTu(data.tieuDe).map((tu, i) => <><span class="tu" aria-hidden="true" style={`--k:${i}`}>{tu}</span>{' '}</>)}</h3>
+          <p>{data.tomTat}</p>
+          <a class="nut" data-mo href={url(`/bai-tap/${id}/`)}>Mở bài {data.thuTu}</a>
+          {!data.hoanThanh && <p class="trang-thai">Đang bổ sung nội dung</p>}
+        </div>
+      </section>
+    ))}
+  </Canh3D>
+
+  <div class="gioi-thieu khung">
+    <section class="rong">
+      <h2>Người làm trang này</h2>
+      {caNhan.gioiThieu ? <p>{caNhan.gioiThieu}</p> : <ChoBoSung>vài câu về bản thân</ChoBoSung>}
+      <a class="nut" href={url('/gioi-thieu/')}>Đọc phần giới thiệu</a>
+    </section>
+    <section>
+      <h2>Mục tiêu của Portfolio</h2>
+      <p>{mucTieuPortfolio}</p>
+    </section>
+  </div>
+
+  <section class="ket">
+    <div class="khung">
+      <h2>Sau sáu bài tập, điều gì ở lại?</h2>
+      <a class="nut" href={url('/tong-ket/')}>Đọc phần tổng kết</a>
+    </div>
+    <ul class="dai-mau" aria-hidden="true">{cacBai.map(({ data }) => <li style={`background:linear-gradient(90deg, ${data.mau}, ${data.mau2})`}></li>)}</ul>
+  </section>
+</Khung>

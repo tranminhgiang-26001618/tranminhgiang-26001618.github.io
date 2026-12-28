@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import Khung from '../../layouts/Khung.astro';
+import Canh3D from '../../components/Canh3D.astro';
+import ChoBoSung from '../../components/ChoBoSung.astro';
+import { url } from '../../data/url';
+
+export async function getStaticPaths() {
+  const cacBai = (await getCollection('baiTap')).sort((a, b) => a.data.thuTu - b.data.thuTu);
+  return cacBai.map((bai, i) => ({
+    params: { id: bai.id },
+    props: { bai, truoc: cacBai[i - 1], sau: cacBai[i + 1] },
+  }));
+}
+
+const { bai, truoc, sau } = Astro.props;
+const { data } = bai;
+const tomTatNhanh = [['Mục tiêu', data.mucTieu], ['Quá trình', data.quaTrinh], ['Sản phẩm', data.sanPham]];
+const { Content, headings } = await render(bai);
+---
+<Khung trang="du-an" tieuDe={`Bài ${data.thuTu}: ${data.tieuDe}`} moTa={data.tomTat}>
+  <div class="tien-do" style={`--mau:${data.mau}`} aria-hidden="true"></div>
+  <article style={`--mau:${data.mau}; --mau2:${data.mau2}`}>
+    <Canh3D cheDo="don" thu={data.thuTu} class="dau-bai">
+      <header class="khung">
+        <a class="quay-lai" href={url(`/#bai-${data.thuTu}`)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          Quay lại
+        </a>
+        <p class="so-bai">Bài {data.thuTu}</p>
+        <h1>{data.tieuDe}</h1>
+        <p>{data.tomTat}</p>
+        <p class="muc">{data.muc}: {data.chuong}</p>
+      </header>
+    </Canh3D>
+    <div class="khung">
+      <div class="to-giay">
+        <div class="muc-luc">
+          <nav aria-labelledby="muc-luc">
+            <strong id="muc-luc">Trong bài này</strong>
+            <ul>
+              {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+              <li><a href="#san-pham-dinh-kem">Sản phẩm đính kèm</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="van-ban">
+          <dl class="tom-tat">
+            {tomTatNhanh.map(([ten, noiDung]) => <div><dt>{ten}</dt><dd class:list={{ trong: !noiDung }}>{noiDung || 'Chờ bổ sung'}</dd></div>)}
+          </dl>
+          <Content />
+          <h2 id="san-pham-dinh-kem">Sản phẩm đính kèm</h2>
+          {data.tepDinhKem.length
+            ? <ul>{data.tepDinhKem.map((t) => <li><a href={t.link}>{t.ten}</a></li>)}</ul>
+            : <ChoBoSung>file PDF, hình ảnh hoặc link video của sản phẩm</ChoBoSung>}
+        </div>
+      </div>
+    </div>
+  </article>
+  <p class="khung ve-danh-sach"><a class="quay-lai" href={url('/du-an/')} data-thang>Tất cả bài tập</a></p>
+  <nav class="chuyen-bai khung" style={`--mau:${data.mau}; --mau2:${data.mau2}`} aria-label="Chuyển bài">
+    {truoc && <a href={url(`/bai-tap/${truoc.id}/`)}><span>Bài trước</span>{truoc.data.tieuDe}</a>}
+    {sau
+      ? <a class="sau" href={url(`/bai-tap/${sau.id}/`)}><span>Bài sau</span>{sau.data.tieuDe}</a>
+      : <a class="sau" href={url('/tong-ket/')}><span>Tiếp theo</span>Tổng kết</a>}
+  </nav>
+</Khung>
+
+<script>
+  // Đến từ trang chủ hoặc trang Dự án thì lùi lại đúng vị trí đang xem.
+  // Đến từ nơi khác (link trực tiếp, bài trước/sau) thì về bài này trên trang chủ.
+  const nut = document.querySelector<HTMLAnchorElement>('.quay-lai:not([data-thang])');
+  nut?.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !document.referrer) return;
+    const tu = new URL(document.referrer);
+    const goc = import.meta.env.BASE_URL.replace(/\/$/, '');
+    if (tu.origin === location.origin && [`${goc}/`, `${goc}/du-an/`].includes(tu.pathname)) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>

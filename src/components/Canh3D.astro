@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { cheDo: 'cuon' | 'don' | 'vong'; thu?: number; class?: string }
+const { cheDo, thu, class: lop } = Astro.props;
+const bai = (await getCollection('baiTap'))
+  .sort((a, b) => a.data.thuTu - b.data.thuTu)
+  .map(({ data }) => [data.mau, data.mau2]);
+---
+<div class:list={['canh', lop]} data-canh data-che-do={cheDo} data-thu={thu} data-bai={JSON.stringify(bai)}>
+  <div class="lop"><div class="man-hinh" aria-hidden="true"><canvas></canvas></div></div>
+  <slot />
+</div>
+<script>
+  // Tải Three.js sau khi chữ đã hiện, để trang mở nhanh
+  const canh = document.querySelectorAll<HTMLElement>('[data-canh]');
+  import('../scripts/canh-3d.js')
+    .then(({ taoCanh }) => Promise.all([...canh].map(taoCanh)))
+    .catch((loi) => {
+      console.error('Không dựng được cảnh 3D:', loi);
+      // Tải hụt thì tải lại trang đúng một lần
+      if (!sessionStorage.getItem('thu-lai-3d')) {
+        sessionStorage.setItem('thu-lai-3d', '1');
+        location.reload();
+      } else if (import.meta.env.DEV) {
+        const bao = document.createElement('p');
+        bao.className = 'bao-loi';
+        bao.textContent = `Cảnh 3D chưa chạy: ${loi?.message ?? loi}`;
+        document.body.append(bao);
+      }
+    });
+</script>

@@ -1,0 +1,76 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '../styles/global.css';
+import '../styles/hieu-ung.css';
+import { caNhan, monHoc } from '../data/ca-nhan';
+import { url } from '../data/url';
+
+interface Props { tieuDe?: string; moTa: string; trang: 'chu' | 'gioi-thieu' | 'du-an' | 'tong-ket' }
+const { tieuDe, moTa, trang } = Astro.props;
+const tenTrang = caNhan.hoTen ? `Portfolio của ${caNhan.hoTen}` : 'Portfolio học tập';
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tieuDe ? `${tieuDe} | ${tenTrang}` : tenTrang}</title>
+    <meta name="description" content={moTa} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+    <header class="dau-trang"><div class="khung">
+      <a class="ten-trang" href={url('/')}>{caNhan.hoTen || 'Portfolio'}</a>
+      <nav aria-label="Điều hướng chính">
+        <span class="vien-sang" aria-hidden="true"></span>
+        <a href={url('/')} aria-current={trang === 'chu' ? 'page' : undefined}>Trang chủ</a>
+        <a href={url('/gioi-thieu/')} aria-current={trang === 'gioi-thieu' ? 'page' : undefined}>Giới thiệu</a>
+        <a href={url('/du-an/')} aria-current={trang === 'du-an' ? 'true' : undefined}>Dự án</a>
+        <a href={url('/tong-ket/')} aria-current={trang === 'tong-ket' ? 'page' : undefined}>Tổng kết</a>
+      </nav>
+    </div></header>
+    <main id="noi-dung"><slot /></main>
+    <footer class="chan-trang khung"><p>Bài tập dự án cá nhân môn {monHoc}.</p></footer>
+    <script>
+      import Lenis from 'lenis';
+
+      // Viên sáng trong menu trượt theo mục đang rê chuột hoặc đang chọn bằng bàn phím
+      const menu = document.querySelector<HTMLElement>('.dau-trang nav')!;
+      const muc = [...menu.querySelectorAll<HTMLAnchorElement>('a')];
+      const dangO = muc.find((a) => a.hasAttribute('aria-current')) ?? muc[0];
+      const truot = (den: HTMLAnchorElement) => {
+        menu.style.setProperty('--x', `${den.offsetLeft}px`);
+        menu.style.setProperty('--w', `${den.offsetWidth}px`);
+        muc.forEach((a) => a.toggleAttribute('data-sang', a === den));
+      };
+      muc.forEach((a) => {
+        a.addEventListener('pointerenter', () => truot(a));
+        a.addEventListener('focus', () => truot(a));
+        a.addEventListener('blur', () => truot(dangO));
+      });
+      menu.addEventListener('pointerleave', () => truot(dangO));
+      truot(dangO);
+      new ResizeObserver(() => truot(dangO)).observe(menu); // font tải xong làm đổi bề rộng chữ
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.setAttribute('data-san-sang', '')));
+
+      // Đốm sáng theo con trỏ; nút còn bị hút nhẹ về phía chuột
+      document.addEventListener('pointermove', (e) => {
+        const o = e.pointerType === 'mouse' && (e.target as Element).closest<HTMLElement>('.nut, .chuyen-bai a, .the');
+        if (!o) return;
+        const k = o.getBoundingClientRect();
+        const [x, y] = [e.clientX - k.left, e.clientY - k.top];
+        o.style.setProperty('--mx', `${x}px`);
+        o.style.setProperty('--my', `${y}px`);
+        o.style.setProperty('--tx', `${(x / k.width - 0.5) * 14}px`);
+        o.style.setProperty('--ty', `${(y / k.height - 0.5) * 10 - 2}px`);
+      }, { passive: true });
+
+      // Cuộn mượt, tắt khi người dùng chọn giảm chuyển động
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new Lenis({ autoRaf: true, anchors: true, lerp: 0.09 });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Khung from '../layouts/Khung.astro';
+import { url } from '../data/url';
+
+const cacBai = (await getCollection('baiTap')).sort((a, b) => a.data.thuTu - b.data.thuTu);
+---
+<Khung trang="du-an" tieuDe="Dự án" moTa="Sáu bài tập đã thực hiện trong môn học.">
+  <div class="du-an khung">
+    <h1>Dự án</h1>
+    <p class="dan">Sáu bài tập, mỗi bài gồm mục tiêu, quá trình thực hiện và sản phẩm cuối cùng.</p>
+    <ul class="luoi-bai">
+      {cacBai.map(({ id, data }) => (
+        <li>
+          <a class="the" href={url(`/bai-tap/${id}/`)} style={`--mau:${data.mau}; --mau2:${data.mau2}`}>
+            <span class="so-bai">Bài {data.thuTu}</span>
+            <strong>{data.tieuDe}</strong>
+            <span>{data.chuong}</span>
+            {!data.hoanThanh && <span class="trang-thai">Đang bổ sung nội dung</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Khung>

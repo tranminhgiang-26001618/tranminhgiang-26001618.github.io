@@ -1,0 +1,40 @@
+---
+import Khung from '../layouts/Khung.astro';
+import Canh3D from '../components/Canh3D.astro';
+import ChoBoSung from '../components/ChoBoSung.astro';
+import { caNhan, mucTieuPortfolio } from '../data/ca-nhan';
+import { url } from '../data/url';
+
+const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
+---
+<Khung trang="gioi-thieu" tieuDe="Giới thiệu" moTa="Giới thiệu bản thân, mục tiêu học tập và mục tiêu của Portfolio.">
+  <Canh3D cheDo="vong" class="dau-bai">
+    <header class="khung">
+      <h1>{caNhan.hoTen || '[Họ và tên]'}</h1>
+      <p>{nganhTruong || '[Ngành học, trường]'}</p>
+    </header>
+  </Canh3D>
+  <div class="gioi-thieu khung">
+    <section class="rong">
+      <h2>Về bản thân</h2>
+      {caNhan.gioiThieu ? <p>{caNhan.gioiThieu}</p> : <ChoBoSung>vài câu về bản thân</ChoBoSung>}
+    </section>
+    <section>
+      <h2>Sở thích</h2>
+      {caNhan.soThich.length ? <ul>{caNhan.soThich.map((m) => <li>{m}</li>)}</ul> : <ChoBoSung>hai đến ba sở thích</ChoBoSung>}
+    </section>
+    <section>
+      <h2>Mục tiêu học tập</h2>
+      {caNhan.mucTieuHocTap.length ? <ul>{caNhan.mucTieuHocTap.map((m) => <li>{m}</li>)}</ul> : <ChoBoSung>hai đến ba mục tiêu học tập</ChoBoSung>}
+    </section>
+    <section>
+      <h2>Định hướng phát triển</h2>
+      {caNhan.dinhHuong ? <p>{caNhan.dinhHuong}</p> : <ChoBoSung>định hướng phát triển cá nhân</ChoBoSung>}
+    </section>
+    <section>
+      <h2>Mục tiêu của Portfolio</h2>
+      <p>{mucTieuPortfolio}</p>
+      <a class="nut" href={url('/du-an/')}>Xem các dự án</a>
+    </section>
+  </div>
+</Khung>
