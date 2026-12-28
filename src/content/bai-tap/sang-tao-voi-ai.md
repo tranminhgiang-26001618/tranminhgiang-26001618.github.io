@@ -153,5 +153,3 @@ Sự trỗi dậy của AI tạo sinh đã định nghĩa lại bản chất c�
 | **4** | **Thư viện tài nguyên trung gian** | Bộ ảnh nguyên bản xuất từ Midjourney (chưa qua hậu kỳ) và tệp thiết kế khung bìa/lớp phủ đồ họa gốc trên Canva | File |
 
 ![Các bước viết kịch bản, tạo hình ảnh và dựng video](/tep/bai-5-quy-trinh.webp)
-
-> **Chờ bổ sung:** link video hoàn chỉnh
