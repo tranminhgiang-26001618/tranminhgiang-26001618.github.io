@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.dang.outputs.page_url }}
+      url: ${{ steps.dang.outputs.page_url || steps.dang-lai.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -33,4 +33,11 @@ jobs:
         with:
           path: dist
       - id: dang
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub đôi khi chưa kịp nhận gói web vừa tải lên: chờ rồi thử lại một lần
+      - if: steps.dang.outcome == 'failure'
+        run: sleep 30
+      - id: dang-lai
+        if: steps.dang.outcome == 'failure'
         uses: actions/deploy-pages@v5

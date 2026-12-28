@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Khung from '../../layouts/Khung.astro';
 import Canh3D from '../../components/Canh3D.astro';
 import ChoBoSung from '../../components/ChoBoSung.astro';
@@ -16,7 +16,15 @@ export async function getStaticPaths() {
 const { bai, truoc, sau } = Astro.props;
 const { data } = bai;
 const tomTatNhanh = [['Mục tiêu', data.mucTieu], ['Quá trình', data.quaTrinh], ['Sản phẩm', data.sanPham]];
-const { Content, headings } = await render(bai);
+const headings = (bai.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[];
+// Ảnh tải lên có địa chỉ /tep/..., cần thêm đường dẫn con khi đăng trên GitHub Pages
+const noiDung = (bai.rendered?.html ?? '')
+  .replace(/(src|href)="(\/[^/"][^"]*)"/g, (_, k, dc) => `${k}="${url(dc)}"`)
+  .replaceAll('<img ', '<img loading="lazy" ');
+const tep = data.tepDinhKem.map((t) => {
+  const diaChi = t.tep ? encodeURI(decodeURI(url(t.tep))) : t.link;
+  return { ten: t.ten || decodeURI(diaChi.split('/').pop() || diaChi), diaChi, anh: /\.(png|jpe?g|webp|gif|avif)$/i.test(t.tep) };
+});
 ---
 <Khung trang="du-an" tieuDe={`Bài ${data.thuTu}: ${data.tieuDe}`} moTa={data.tomTat}>
   <div class="tien-do" style={`--mau:${data.mau}`} aria-hidden="true"></div>
@@ -48,10 +56,12 @@ const { Content, headings } = await render(bai);
           <dl class="tom-tat">
             {tomTatNhanh.map(([ten, noiDung]) => <div><dt>{ten}</dt><dd class:list={{ trong: !noiDung }}>{noiDung || 'Chờ bổ sung'}</dd></div>)}
           </dl>
-          <Content />
+          <Fragment set:html={noiDung} />
           <h2 id="san-pham-dinh-kem">Sản phẩm đính kèm</h2>
-          {data.tepDinhKem.length
-            ? <ul>{data.tepDinhKem.map((t) => <li><a href={t.link}>{t.ten}</a></li>)}</ul>
+          {tep.length
+            ? tep.map((t) => t.anh
+              ? <figure><a href={t.diaChi}><img src={t.diaChi} alt={t.ten} loading="lazy" /></a><figcaption>{t.ten}</figcaption></figure>
+              : <p><a href={t.diaChi}>{t.ten}</a></p>)
             : <ChoBoSung>file PDF, hình ảnh hoặc link video của sản phẩm</ChoBoSung>}
         </div>
       </div>

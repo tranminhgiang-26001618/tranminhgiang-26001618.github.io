@@ -7,12 +7,10 @@ tomTat: "Một sản phẩm nội dung số hoàn thiện, được làm với s
 mau: "#ffc27a"
 mau2: "#ff3d9a"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Sản phẩm

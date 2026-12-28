@@ -7,12 +7,10 @@ tomTat: "Tìm tài liệu bằng toán tử nâng cao và đánh giá độ tin 
 mau: "#7df0ff"
 mau2: "#3f6bff"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Mục tiêu

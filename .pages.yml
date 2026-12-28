@@ -1,0 +1,70 @@
+# Biểu mẫu sửa nội dung cho Pages CMS (https://app.pagescms.org)
+media:
+  input: public/tep
+  output: /tep
+  extensions: [png, jpg, jpeg, webp, gif, pdf, docx, pptx, xlsx]
+
+settings:
+  content:
+    merge: true # giữ lại màu sắc và các mục không hiện trong biểu mẫu
+
+content:
+  - name: ca-nhan
+    label: Thông tin cá nhân
+    type: file
+    path: src/data/ca-nhan.json
+    operations: false
+    fields:
+      - { name: hoTen, label: Họ và tên, type: string, description: "Trang web công khai: không ghi mã sinh viên, số điện thoại, địa chỉ ở bất kỳ ô nào" }
+      - { name: nganh, label: Ngành học, type: string }
+      - { name: truong, label: Trường, type: string }
+      - { name: gioiThieu, label: Giới thiệu bản thân, type: text, description: "2-3 câu. Xuống dòng để tách đoạn" }
+      - { name: soThich, label: Sở thích, type: string, list: true, description: "Mỗi ô một sở thích" }
+      - { name: mucTieuHocTap, label: Mục tiêu học tập, type: string, list: true, description: "Mỗi ô một mục tiêu" }
+      - { name: dinhHuong, label: Định hướng phát triển, type: text }
+      - { name: mucTieuPortfolio, label: Mục tiêu của Portfolio, type: text }
+
+  - name: bai-tap
+    label: 6 bài tập
+    type: collection
+    path: src/content/bai-tap
+    operations: false
+    view:
+      fields: [thuTu, tieuDe, hoanThanh]
+      primary: tieuDe
+      default: { sort: thuTu, order: asc }
+    fields:
+      - { name: thuTu, label: Bài số, type: number, readonly: true }
+      - { name: tieuDe, label: Tên bài, type: string, readonly: true }
+      - { name: hoanThanh, label: Đã làm xong bài này, type: boolean, description: "Bật lên để bỏ dòng \"Đang bổ sung nội dung\"" }
+      - { name: tomTat, label: Giới thiệu ngắn, type: string, description: "Một câu, hiện dưới tên bài" }
+      - { name: mucTieu, label: Mục tiêu, type: text, description: "Một câu" }
+      - { name: quaTrinh, label: Quá trình thực hiện, type: text, description: "Một, hai câu tóm tắt" }
+      - { name: sanPham, label: Sản phẩm, type: text, description: "Một câu về sản phẩm cuối cùng" }
+      - name: tepDinhKem
+        label: Sản phẩm đính kèm
+        type: object
+        list: true
+        description: "Mỗi mục chọn một trong hai: tải tệp lên, hoặc dán link"
+        fields:
+          - { name: ten, label: Tên hiển thị, type: string, description: "Ví dụ: Báo cáo bài 1 (PDF)" }
+          - { name: tep, label: Tải tệp lên, type: file, description: "PDF, ảnh, Word... Nhớ che thông tin riêng trước" }
+          - { name: link, label: Hoặc dán link, type: string, description: "Link YouTube, Google Drive, Canva..." }
+      - name: body
+        label: Nội dung chi tiết
+        type: rich-text
+        description: "Viết thay vào các dòng \"Chờ bổ sung\", giữ nguyên các tiêu đề. Bấm nút ảnh để chèn hình"
+        options:
+          rename: safe
+
+  - name: tong-ket
+    label: Tổng kết
+    type: file
+    path: src/data/tong-ket.json
+    operations: false
+    fields:
+      - { name: traiNghiem, label: Trải nghiệm và cảm nhận, type: text, description: "Tự viết, 2-3 câu. Xuống dòng để tách đoạn" }
+      - { name: kienThuc, label: Kiến thức và kỹ năng quan trọng nhất, type: text }
+      - { name: tamDac, label: Điều tâm đắc nhất, type: text }
+      - { name: thachThuc, label: Thách thức đã gặp, type: text }
+      - { name: nguon, label: Nguồn tham khảo và công cụ hỗ trợ, type: text, description: "Ghi rõ tài liệu, công cụ AI và người đã hỗ trợ. Mỗi nguồn một dòng, dán link sẽ tự bấm được" }

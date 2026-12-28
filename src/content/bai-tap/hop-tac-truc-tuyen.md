@@ -7,12 +7,10 @@ tomTat: "Quản lý công việc nhóm và phối hợp với nhau trên công c
 mau: "#b4ffc8"
 mau2: "#12b8a6"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Mục tiêu

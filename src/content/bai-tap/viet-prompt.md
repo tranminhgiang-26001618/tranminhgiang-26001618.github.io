@@ -7,12 +7,10 @@ tomTat: "So sánh Prompt ban đầu với Prompt cải tiến qua kết quả AI
 mau: "#ff9ad5"
 mau2: "#8b5cff"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Mục tiêu

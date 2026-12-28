@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Khung from '../layouts/Khung.astro';
 import Canh3D from '../components/Canh3D.astro';
-import ChoBoSung from '../components/ChoBoSung.astro';
+import DoanVan from '../components/DoanVan.astro';
 import { caNhan, monHoc, mucTieuPortfolio } from '../data/ca-nhan';
 import { url } from '../data/url';
 
@@ -44,12 +44,12 @@ const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
   <div class="gioi-thieu khung">
     <section class="rong">
       <h2>Người làm trang này</h2>
-      {caNhan.gioiThieu ? <p>{caNhan.gioiThieu}</p> : <ChoBoSung>vài câu về bản thân</ChoBoSung>}
+      <DoanVan chu={caNhan.gioiThieu} cho="vài câu về bản thân" />
       <a class="nut" href={url('/gioi-thieu/')}>Đọc phần giới thiệu</a>
     </section>
     <section>
       <h2>Mục tiêu của Portfolio</h2>
-      <p>{mucTieuPortfolio}</p>
+      <DoanVan chu={mucTieuPortfolio} cho="mục tiêu của Portfolio" />
     </section>
   </div>
 

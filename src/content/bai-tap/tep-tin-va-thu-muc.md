@@ -7,12 +7,10 @@ tomTat: "Cấu trúc thư mục và quy tắc đặt tên tệp, kèm ảnh minh
 mau: "#ffd166"
 mau2: "#ff5e7a"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Mục tiêu

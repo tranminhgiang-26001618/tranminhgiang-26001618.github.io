@@ -1,0 +1,11 @@
+---
+// Hiện chữ gõ từ biểu mẫu: xuống dòng thành đoạn mới, địa chỉ web thành link bấm được
+import ChoBoSung from './ChoBoSung.astro';
+interface Props { chu?: string | null; cho: string }
+const { chu, cho } = Astro.props;
+const doan = (chu ?? '').split(/\n+/).map((d) => d.trim()).filter(Boolean);
+const tach = (d: string) => d.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/);
+---
+{doan.length
+  ? doan.map((d) => <p>{tach(d).map((t, i) => (i % 2 ? <a href={t}>{t}</a> : t))}</p>)
+  : <ChoBoSung>{cho}</ChoBoSung>}

@@ -224,3 +224,10 @@ html:not(.co-3d) .chang { background: radial-gradient(circle at 78% 45%, color-m
   .dau-bai header { gap: 6px; }
   .dau-bai h1 { font-size: clamp(1.5rem, 3.6vw, 2.25rem); }
 }
+
+/* Ảnh sản phẩm đính kèm */
+.van-ban img { max-width: 100%; height: auto; }
+.van-ban figure { margin-inline: 0; }
+.van-ban figure a { background: none; }
+.van-ban figcaption { margin-top: 8px; font-size: 15px; color: var(--chu-phu); }
+.van-ban a { overflow-wrap: anywhere; }

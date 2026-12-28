@@ -2,6 +2,7 @@
 import Khung from '../layouts/Khung.astro';
 import Canh3D from '../components/Canh3D.astro';
 import ChoBoSung from '../components/ChoBoSung.astro';
+import DoanVan from '../components/DoanVan.astro';
 import { caNhan, mucTieuPortfolio } from '../data/ca-nhan';
 import { url } from '../data/url';
 
@@ -17,7 +18,7 @@ const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
   <div class="gioi-thieu khung">
     <section class="rong">
       <h2>Về bản thân</h2>
-      {caNhan.gioiThieu ? <p>{caNhan.gioiThieu}</p> : <ChoBoSung>vài câu về bản thân</ChoBoSung>}
+      <DoanVan chu={caNhan.gioiThieu} cho="vài câu về bản thân" />
     </section>
     <section>
       <h2>Sở thích</h2>
@@ -29,11 +30,11 @@ const nganhTruong = [caNhan.nganh, caNhan.truong].filter(Boolean).join(', ');
     </section>
     <section>
       <h2>Định hướng phát triển</h2>
-      {caNhan.dinhHuong ? <p>{caNhan.dinhHuong}</p> : <ChoBoSung>định hướng phát triển cá nhân</ChoBoSung>}
+      <DoanVan chu={caNhan.dinhHuong} cho="định hướng phát triển cá nhân" />
     </section>
     <section>
       <h2>Mục tiêu của Portfolio</h2>
-      <p>{mucTieuPortfolio}</p>
+      <DoanVan chu={mucTieuPortfolio} cho="mục tiêu của Portfolio" />
       <a class="nut" href={url('/du-an/')}>Xem các dự án</a>
     </section>
   </div>

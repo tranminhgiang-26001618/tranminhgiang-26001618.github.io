@@ -7,12 +7,10 @@ tomTat: "Bộ nguyên tắc cá nhân khi dùng AI, dựa trên tài liệu đã
 mau: "#d9ccff"
 mau2: "#4f8dff"
 hoanThanh: false
-# mucTieu: "Một câu về mục tiêu của bài tập"
-# quaTrinh: "Một, hai câu tóm tắt quá trình thực hiện"
-# sanPham: "Một câu về sản phẩm cuối cùng"
-# tepDinhKem:
-#   - ten: "Báo cáo (PDF)"
-#     link: "https://..."
+mucTieu: ""
+quaTrinh: ""
+sanPham: ""
+tepDinhKem: []
 ---
 
 ## Mục tiêu
