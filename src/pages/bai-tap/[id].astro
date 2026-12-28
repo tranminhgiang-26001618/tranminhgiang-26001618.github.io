@@ -113,4 +113,17 @@ const tep = [...data.tepDinhKem, ...linkRoi.filter((l) => !daCo.has(l)).map((l) 
       history.back();
     }
   });
+
+  // Mục lục sáng theo phần đang đọc
+  const lienKet = [...document.querySelectorAll<HTMLAnchorElement>('.muc-luc a')];
+  const dich = lienKet.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let cho = 0;
+  const danhDau = () => {
+    cho = 0;
+    let o = dich.findLastIndex((d) => d && d.getBoundingClientRect().top < innerHeight * 0.35);
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) o = lienKet.length - 1;
+    lienKet.forEach((a, k) => (k === o ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', () => { cho ||= requestAnimationFrame(danhDau); }, { passive: true });
+  danhDau();
 </script>
